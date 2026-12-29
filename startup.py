@@ -136,7 +136,7 @@ class AliasLauncher(SoftwareLauncher):
             # Prepare the launch environment with variables required by the
             # classic bootstrap approach.
             required_env["SGTK_ENGINE"] = self.engine_name
-            required_env["SGTK_CONTEXT"] = sgtk.context.serialize(self.context)
+            required_env["SGTK_CONTEXT"] = self.context.serialize(use_json=True)
 
             # Add Alias specific env vars
             required_env["TK_ALIAS_VERSION"] = release_version
